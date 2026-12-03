@@ -32,4 +32,21 @@ show spanning-tree interface [id] detail
 (config-if) spanning-tree portfast
 (config-if) spanning-tree portfast trunk
 
-h
+
+
+
+(config) spanning-tree mode mst
+(config) spanning-tree mst configuration
+(config-mst) name [string]
+(config-mst) revision [id]
+(config-mst) instance [id] vlan [id-list]
+Optional Configs
+(config-if) spanning-tree mst [id] cost [value]
+(config-if) spanning-tree mst [id] port-priority [value]
+(config) spanning-tree mst hello-time [value]
+(config) spanning-tree mst forward-delay [value]
+(config) spanning-tree mst max-age [value]
+Verification Commands
+show spanning-tree
+show spanning-tree mst configuration
+debug spanning-tree mstp [option]
