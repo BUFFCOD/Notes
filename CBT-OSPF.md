@@ -50,3 +50,52 @@ Summarization only works on ABRs and ASBRs. It shrinks routing tables and cuts d
 (config-router) area [id] nssa no-summary                       ! Totally NSSA (ABR only)
 (config-router) area [id] nssa default-information-originate    ! NSSA default route (ABR)
 ```
+
+
+
+## OSPFV3
+
+
+LSA type 1 name router LSA with all routers in the area and their links
+LSA type 2 network LSA made by the DR with all routers on the segment
+LSA type 3 inter-area (summary) LSA made by the ABR with networks from other areas
+LSA type 4 ASBR summary LSA made by the ABR with how to reach
+LSA type 5 AS external LSA made by the ASBR with external routes
+LSA type 8 link-local LSA made by the router with all its link-local addresses
+LSA type 9 intra-area prefix LSA made by the router with all its prefixes
+
+
+
+how to pick router id
+
+
+manuel configuration of router ID
+Highest IP address on a loopback interface
+Highest IP address on a physical interface
+
+
+
+
+acryom
+
+
+STTAMP
+
+Subnet
+Timer
+Type
+Area or type of area
+MTU
+Password (Authentication)
+
+
+
+I.T ELF
+
+
+Init
+Two-way (election for DR/BDR)
+Exstart
+Exchange
+Loading (LSDB synchronization)
+Full 
