@@ -66,36 +66,46 @@ LSA type 9 intra-area prefix LSA made by the router with all its prefixes
 
 
 
-how to pick router id
+## OSPF Router ID selection (in order)
+1. Manual `router-id x.x.x.x`
+2. Highest IP on an up loopback
+3. Highest IP on an up physical interface
 
+- Chosen at process start. Changing it requires `clear ip ospf process`.
+- Must be unique in the domain.
 
-manuel configuration of router ID
-Highest IP address on a loopback interface
-Highest IP address on a physical interface
+## Adjacency must match: STTAMP
+- **S**ubnet (same subnet and mask)
+- **T**imers (Hello/Dead)
+- **T**ype (network type)
+- **A**rea (ID and stub flag)
+- **M**TU (a mismatch gets stuck in Exstart/Exchange)
+- **P**assword (authentication)
 
+## Neighbor states: I.T ELF
+Down → (Attempt, NBMA only) →
+- **I**nit
+- **T**wo-way (DR/BDR election happens here; DROTHER↔DROTHER stays here)
+- **E**xstart (master/slave is chosen by highest RID)
+- E**x**change (DBDs)
+- **L**oading (LSR/LSU, LSDB sync)
+- **F**ull
 
+## Lab 8.1.2 (CCNP Lab Manual): DR/BDR election on multi-access networks
+- Highest interface priority wins (default 1, range 0–255; 0 = never DR/BDR)
+- Tie-breaker: highest Router ID
+- BDR is elected first, then DR
+- Wait timer = Dead interval (40s)
+- **Non-preemptive.** A new election happens only if the DR or BDR fails, or after `clear ip ospf process`.
+  - DR fails → BDR is promoted, and a new BDR is elected
+  - BDR fails → a new BDR is elected
 
+**Lesson:** the highest RID loses to a higher interface priority.
 
-acryom
+## Reference bandwidth
+Default is 100 Mbps, so FastEthernet, Gigabit, and 10G links all cost 1, which gives suboptimal paths.
+Set it to the fastest link speed, on every router:
+    router ospf 1
+     auto-cost reference-bandwidth 10000
 
-
-STTAMP
-
-Subnet
-Timer
-Type
-Area or type of area
-MTU
-Password (Authentication)
-
-
-
-I.T ELF
-
-
-Init
-Two-way (election for DR/BDR)
-Exstart
-Exchange
-Loading (LSDB synchronization)
-Full 
+![lab8-topology](images/8-1-2lab.png)
